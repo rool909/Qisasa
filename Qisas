@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصص والروايات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101426;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ text-align:center;padding:28px 12px;
+ background:linear-gradient(135deg,#172c50,#38234d);
+ border-bottom:2px solid #d6a84e;
+}
+header h1{color:#f4cb75;margin:5px}
+header p{color:#ddd}
+main{padding:16px;max-width:750px;margin:auto}
+h2{color:#f4cb75}
+.card{
+ background:#202943;border:1px solid #455273;
+ border-radius:15px;padding:17px;margin:14px 0;
+}
+.card h3{color:#f4cb75;margin-top:0}
+button{
+ background:#c79743;color:#171321;
+ border:0;border-radius:10px;padding:12px 17px;
+ font-size:16px;font-weight:bold;margin:5px;
+}
+button:active{opacity:.7}
+#reader{
+ display:none;background:#202943;padding:18px;
+ border-radius:15px;margin-top:20px;
+ line-height:2.1;
+}
+#storyText{white-space:pre-line}
+input{
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid #aaa;font-size:16px;
+}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 قصص والروايات</h1>
+<p>عالم مليء بالخيال والمغامرات</p>
+</header>
+
+<main>
+<h2>🌟 مكتبة القصص</h2>
+<input id="search" placeholder="ابحث عن قصة..." oninput="showStories()">
+<div id="stories"></div>
+
+<section id="reader">
+<h2 id="storyTitle"></h2>
+<p id="storyText"></p>
+<button onclick="speak()">🔊 اقرأ القصة</button>
+<button onclick="stopSpeak()">إيقاف الصوت</button>
+<button onclick="closeStory()">إغلاق القصة</button>
+</section>
+</main>
+
+<footer>قصص والروايات © 2026</footer>
+
+<script>
+const stories=[
+{
+title:"مملكة النجوم",
+genre:"خيال ومغامرة",
+chapters:[
+`الفصل الأول: البوابة الغامضة
+
+في عالم بعيد خلف سبعة جبال، كانت توجد مملكة لا تظهر إلا في الليالي التي تلمع فيها النجوم.
+
+عاش فتى اسمه آسر في قرية صغيرة، وكان يحلم باكتشاف العالم. وفي إحدى الليالي وجد خريطة قديمة داخل مكتبة جده.
+
+كانت الخريطة تشير إلى بوابة مخفية وسط الغابة.`,
+`الفصل الثاني: حارس الغابة
+
+انطلق آسر مع صديقته ليان نحو الغابة. وبعد ساعات من السير، ظهر أمامهما حارس غريب يحمل عصا مضيئة.
+
+قال الحارس: لا يدخل هذه البوابة إلا من يمتلك قلبًا شجاعًا.
+
+تقدم آسر بثبات، فبدأت البوابة تفتح ببطء.`
+]},
+{
+title:"التنين الأخير",
+genre:"فانتازيا",
+chapters:[
+`الفصل الأول: سر الجبل
+
+في قرية تحيط بها الجبال، كان الناس يتحدثون عن تنين أسطوري اختفى منذ مئات السنين.
+
+وجدت فتاة اسمها نور بيضة غريبة قرب النهر، وكانت تلمع بلون أزرق.`,
+`الفصل الثاني: الصداقة
+
+في الصباح خرج من البيضة تنين صغير.
+
+لم تخف نور منه، بل قررت الاعتناء به. ومع مرور الأيام اكتشفت أن هذا التنين يحمل سرًا قديمًا قد يغير تاريخ المملكة.`
+]},
+{
+title:"مدينة الظلال",
+genre:"غموض وتحقيق",
+chapters:[
+`الفصل الأول: الرسالة
+
+وصلت رسالة مجهولة إلى المحقق يامن.
+
+كانت تحتوي على جملة واحدة: الحقيقة مخبأة خلف الساعة القديمة.
+
+ذهب يامن إلى المدينة المهجورة وبدأ يبحث عن صاحب الرسالة.`,
+`الفصل الثاني: الساعة
+
+وجد المحقق ساعة ضخمة في وسط المدينة.
+
+لاحظ أن عقاربها تتحرك عكس الاتجاه، وعندما دقت منتصف الليل ظهر باب سري خلفها.`
+]},
+{
+title:"رحلة إلى القمر",
+genre:"خيال علمي",
+chapters:[
+`الفصل الأول: الحلم
+
+منذ طفولته، أراد سامر أن يصبح مستكشفًا للفضاء.
+
+وبعد سنوات من الدراسة والعمل، اختير ضمن فريق علمي لرحلة إلى القمر.`,
+`الفصل الثاني: الاكتشاف
+
+عندما وصل الفريق، لاحظوا إشارة غريبة تحت سطح القمر.
+
+لم تكن الإشارة طبيعية، بل كانت تبدو كأن أحدًا يحاول التواصل معهم.`
+]},
+{
+title:"أمير البحار",
+genre:"مغامرة",
+chapters:[
+`الفصل الأول: السفينة
+
+في مدينة ساحلية عاش شاب اسمه ريان يحلم باستكشاف البحار.
+
+وفي يوم عاصف، وجد رسالة داخل زجاجة قديمة تخبره عن جزيرة لم تظهر على أي خريطة.`,
+`الفصل الثاني: الجزيرة
+
+جمع ريان أصدقاءه وانطلقوا في سفينة صغيرة.
+
+وبعد رحلة طويلة ظهرت جزيرة خضراء وسط الضباب، وعلى شاطئها صندوق غامض.`
+]}
+];
+
+let currentStory=null;
+let chapterIndex=0;
+
+function showStories(){
+ const query=document.getElementById("search").value.trim();
+ const area=document.getElementById("stories");
+ area.innerHTML="";
+ stories.filter(s=>s.title.includes(query)||s.genre.includes(query))
+ .forEach((s,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<h3>📖 ${s.title}</h3>
+ <p>التصنيف: ${s.genre}</p>
+ <p>عدد الفصول: ${s.chapters.length}</p>
+ <button onclick="openStory(${i})">اقرأ القصة</button>`;
+ area.appendChild(card);
+ });
+}
+
+function openStory(i){
+ currentStory=stories[i];
+ chapterIndex=0;
+ document.getElementById("reader").style.display="block";
+ document.getElementById("storyTitle").textContent=currentStory.title;
+ showChapter();
+ document.getElementById("reader").scrollIntoView();
+}
+
+function showChapter(){
+ document.getElementById("storyText").textContent=
+ currentStory.chapters[chapterIndex];
+ let old=document.getElementById("nextChapter");
+ if(old)old.remove();
+ let btn=document.createElement("button");
+ btn.id="nextChapter";
+ btn.textContent=chapterIndex<currentStory.chapters.length-1?
+ "الفصل التالي ←":"نهاية الفصول";
+ btn.onclick=()=>{
+ if(chapterIndex<currentStory.chapters.length-1){
+ chapterIndex++;
+ stopSpeak();
+ showChapter();
+ }else{
+ alert("انتهت فصول القصة!");
+ }
+ };
+ document.getElementById("reader").appendChild(btn);
+}
+
+function speak(){
+ if(!("speechSynthesis" in window)){
+ alert("القراءة الصوتية غير مدعومة في هذا المتصفح");
+ return;
+ }
+ speechSynthesis.cancel();
+ const text=document.getElementById("storyText").textContent;
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="ar-SA";
+ speech.rate=0.9;
+ speechSynthesis.speak(speech);
+}
+
+function stopSpeak(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function closeStory(){
+ stopSpeak();
+ document.getElementById("reader").style.display="none";
+}
+
+showStories();
+</script>
+</body>
+</html>
